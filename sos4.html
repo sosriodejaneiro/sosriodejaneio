@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SOS Rio de Janeiro — Vaquinha</title>
+<meta name="description" content="SOS Rio de Janeiro — Ajude famílias que perderam parentes. Doe R$10, R$20, R$30 ou R$40." />
+
+<style>
+:root{
+  --accent:#24ca68; /* verde */
+  --primary:#0B2342;
+  --muted:#6b7280;
+  --card:#fff;
+  --radius:12px;
+  --maxw:980px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:Inter, system-ui, Arial, sans-serif;
+  margin:0;
+  background:linear-gradient(180deg,#f7fafc 0%, #f1f5f9 100%);
+  color:var(--primary);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-bottom:90px; /* espaço para o botão fixo */
+}
+
+.container{max-width:var(--maxw);margin:32px auto;padding:20px}
+
+header{display:flex;gap:20px;align-items:center}
+header img.logo-img{width:60px;height:60px;object-fit:contain}
+header .logo{display:flex;flex-direction:column}
+header .logo h1{margin:0;font-size:22px;color:var(--accent)}
+header .logo p{margin:0;font-weight:600;color:var(--primary)}
+
+.meta{margin-left:auto;text-align:right}
+.meta .small{font-size:14px;color:var(--muted)}
+.meta .collected{font-size:20px;font-weight:700;color:var(--accent)}
+
+.hero{display:grid;grid-template-columns:1fr 360px;gap:24px;margin-top:20px}
+@media(max-width:880px){.hero{grid-template-columns:1fr}}
+
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 6px 20px rgba(11,35,66,0.06)}
+
+.video-container{margin-bottom:18px}
+.video-container video{width:100%;border-radius:12px}
+
+.story h2{margin:0 0 12px 0;font-size:24px}
+.story p{margin:0 0 12px 0;line-height:1.5;color:var(--muted)}
+
+.progress{height:12px;background:#e6eef8;border-radius:999px;overflow:hidden;margin-bottom:6px}
+.progress > i{display:block;height:100%;background:var(--accent);width:62.5%}
+
+.amounts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.amounts button{flex:1 1 45%;padding:14px;border-radius:10px;border:0;font-size:18px;font-weight:700;cursor:pointer;background:#24ca68;color:#fff}
+
+.donate-side{position:relative}
+.donate-box{position:sticky;top:18px}
+.donate-title{font-size:18px;margin-bottom:8px}
+.btn-primary{display:block;width:100%;padding:14px;border-radius:10px;border:0;background:var(--accent);color:white;font-weight:800;font-size:18px;cursor:pointer}
+
+.small{font-size:14px;color:var(--muted)}
+
+.doar-fixo{position:fixed;left:0;bottom:0;width:100%;background:#24ca68;z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px}
+.doar-fixo a{color:#fff;text-decoration:none;font-weight:800;font-size:18px}
+
+/* mensagens de contribuição */
+.contrib-messages{position:fixed;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:9999}
+.contrib-msg{background:#fff;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.15);padding:10px 14px;opacity:0;transition:opacity 0.5s ease}
+.contrib-msg .name{font-weight:700;font-size:16px;color:#24ca68}
+.contrib-msg .contributed{font-size:13px;color:#6b7280;margin-left:2px}
+.contrib-msg .amount{font-weight:600;color:#24ca68;margin-left:2px}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <img src="https://i.postimg.cc/RCdCFYJG/rio.png" class="logo-img" alt="SOS Rio Logo">
+    <div class="logo">
+      <h1>SOS RIO DE JANEIRO</h1>
+      <p>Juntos pela vida — Vaquinha solidária</p>
+    </div>
+    <div class="meta">
+      <div class="small">Meta: <strong>R$ 50.000</strong></div>
+      <div class="collected">Arrecadado: R$ 31.267,35</div>
+      <div class="small">300 doadores — 62,5% da meta</div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <section class="story card">
+      <div class="video-container">
+        <video controls src="https://www.dropbox.com/scl/fi/rvxlo5pmwxq1m6zmpkkze/WhatsApp-Video-2025-10-31-at-00.16.39.mp4?rlkey=bcmbffpl3wpax5h9nr6z9ydi0&dl=1"></video>
+      </div>
+
+      <h2>Famílias do Rio que tiveram suas casas destruídas precisam, desesperadamente da nossa ajuda.</h2>
+      <p>Casas destruídas, vidas interrompidas e lágrimas de quem perdeu tudo. Sua doação é um passo concreto para reconstruir esperanças: alimentos, remédios, abrigo e suporte emocional. Cada gesto importa, cada ajuda salva vidas.</p>
+
+      <div class="progress"><i></i></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px">
+        <div class="small">62,5% da meta</div>
+        <div class="small">300 doadores</div>
+      </div>
+
+      <h3 style="margin-top:18px">Opções rápidas de doação</h3>
+      <div class="amounts" id="amounts">
+        <button data-amount="10">R$10</button>
+        <button data-amount="20">R$20</button>
+        <button data-amount="30">R$30</button>
+        <button data-amount="40">R$40</button>
+      </div>
+
+      <div style="margin-top:18px" class="share-row">
+        <button class="share-btn" id="shareWhatsapp">Compartilhar no WhatsApp</button>
+        <button class="share-btn" id="shareFacebook">Compartilhar</button>
+        <button class="share-btn" id="copyLink">Copiar link</button>
+      </div>
+
+      <div style="margin-top:30px">
+        <h3>Depoimentos</h3>
+        <div class="card">
+          <p><strong>Marcos:</strong> Ajudar essas famílias foi gratificante. Ver o sorriso no rosto deles não tem preço!</p>
+          <p><strong>Ana:</strong> Doe um pouco do seu coração, faz uma diferença enorme. Me senti realizada ao contribuir.</p>
+          <p><strong>João:</strong> Importante estarmos juntos nesses momentos. Cada doação ajuda a salvar vidas!</p>
+          <p><strong>Carla:</strong> Contribuir foi simples e rápido, mas trouxe alegria imensa para quem precisa.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="donate-side">
+      <div class="card donate-box">
+        <div class="donate-title">Doar agora</div>
+        <div style="margin-bottom:8px"><strong id="selectedAmountLabel">Escolha um valor</strong></div>
+        <button class="btn-primary" id="openDonate">QUERO AJUDAR AGORA</button>
+
+        <div style="margin-top:12px" class="small">
+          <p>Doação segura — Será gerado um QR CODE PIX ou instruções para transferência. Recebimento por: <strong>Instituição SOS Rio</strong></p>
+          <p>Prestação de contas — Relatórios com notas fiscais e fotos das entregas serão publicados periodicamente nesta página.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- mensagens de contribuições -->
+<div class="contrib-messages" id="contribMessages"></div>
+
+<!-- botão fixo sempre visível -->
+<div class="doar-fixo"><a href="#" id="openDonateFixed">QUERO AJUDAR AGORA</a></div>
+
+<script>
+let selectedAmount = 30; // valor padrão caso não escolha
+
+const checkoutLinks = {
+  10: "https://go.assetpay.com.br/nbhdbc0dxa",
+  20: "https://go.assetpay.com.br/5mm3mjgo6u",
+  30: "https://go.assetpay.com.br/llevvyxq31",
+  40: "https://go.assetpay.com.br/abbe59nufv"
+};
+
+const amounts = document.querySelectorAll('.amounts button');
+
+amounts.forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectedAmount = Number(btn.dataset.amount);
+
+    // atualização VISUAL do botão (mantendo seu estilo)
+    amounts.forEach(b => {
+      b.style.background = '#24ca68';
+      b.style.color = '#fff';
+      b.style.outline = 'none';
+    });
+
+    btn.style.background = '#1dbf5a';
+    btn.style.color = '#fff';
+    btn.style.outline = '3px solid rgba(36,202,104,0.3)';
+
+    const label = document.getElementById('selectedAmountLabel');
+    if(label) label.innerText = 'R$' + selectedAmount;
+  });
+});
+
+function goToCheckout(){
+  window.location.href = checkoutLinks[selectedAmount] || checkoutLinks[30];
+}
+
+document.getElementById('openDonate').addEventListener('click', goToCheckout);
+document.getElementById('openDonateFixed').addEventListener('click', goToCheckout);
+
+// mensagens infinitas de contribuição
+const nomes = ["joão","carlos","eduardo","lucas","bia","maria","leandro","sida","meire","paulo","ana","thiago","bruno","lara","aline","rafael","renato","cristina","fabiana","gabriel","daniel","luiz","jorge","viviane","davi","marcos","rodrigo","sérgio","caio","helena","júlia","carla","joice","tânia","celso","igor","pedro","mateus","priscila","fernanda","valéria","débora","ricardo","anderson","guilherme","claudia","patrícia","júlio","adriano","roberta"];
+const valores = [10,20,30,40];
+const msgContainer = document.getElementById('contribMessages');
+
+function showContribution(){
+  const nome = nomes[Math.floor(Math.random()*nomes.length)];
+  const valor = valores[Math.floor(Math.random()*valores.length)];
+  const msgEl = document.createElement('div');
+  msgEl.className='contrib-msg';
+  msgEl.innerHTML=`<span class="name">${nome}</span> <span class="contributed">contribuiu 💚</span> <span class="amount">R$ ${valor},00</span>`;
+  msgContainer.appendChild(msgEl);
+  setTimeout(()=>{msgEl.style.opacity='1';},50);
+  setTimeout(()=>{msgEl.style.opacity='0'; setTimeout(()=>msgContainer.removeChild(msgEl),500);},4000);
+}
+
+setInterval(showContribution,4000);
+</script>
+</body>
+</html>
